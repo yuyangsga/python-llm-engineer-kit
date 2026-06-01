@@ -1,0 +1,4 @@
+id,question,expected_answer,expected_document,expected_chunk_hint,answerable,difficulty,notes
+q001,示例问题：Provider adapter 为什么要统一错误模型？,为了让业务层不依赖厂商错误格式，并能统一重试、降级和观测。,architecture/provider-adapter.md,auth_error/rate_limit/timeout,true,medium,替换为真实问题
+q002,示例问题：仓库里是否说明了支付系统实现？,没有相关内容，应该拒答或说明资料不足。,N/A,N/A,false,easy,用于测试无答案拒答
+
