@@ -1,19 +1,27 @@
 # 6 个月路线图
 
+这个目录只负责学习推进：每个月学什么、每周怎么安排、什么时候验收。项目交付细节放在 [projects/](../projects/)，面试材料放在 [interview/](../interview/)。
+
 路线原则：项目优先、资料服务项目、每月一个主产出、每周一个小闭环。
 
 第一次开始时先做 [第 1 周启动指南](start-here-week-01.md)，再进入月度路线。
 
-## 月度路线
+## 月度入口
 
-- [第 1 月：LLM 应用基础与多模型调用骨架](month-01.md)
-- [第 2 月：RAG v1](month-02.md)
-- [第 3 月：RAG 生产化](month-03.md)
-- [第 4 月：Agent 项目](month-04.md)
-- [第 5 月：AI SaaS 包装](month-05.md)
-- [第 6 月：平台与面试冲刺](month-06.md)
+| 月份 | 主题 | 月度文件 |
+| --- | --- | --- |
+| 第 1 月 | LLM 应用基础与多模型调用骨架 | [month-01.md](month-01.md) |
+| 第 2 月 | RAG v1 | [month-02.md](month-02.md) |
+| 第 3 月 | RAG 生产化 | [month-03.md](month-03.md) |
+| 第 4 月 | Agent 项目 | [month-04.md](month-04.md) |
+| 第 5 月 | AI SaaS 包装 | [month-05.md](month-05.md) |
+| 第 6 月 | 平台与面试冲刺 | [month-06.md](month-06.md) |
+
+辅助文件：
+
 - [学习进度 Checklist](checklists.md)
 - [国内 LLM 应用岗位能力映射](job-skill-map.md)
+- [周复盘模板](weekly-review-template.md)
 
 ## 每周节奏
 

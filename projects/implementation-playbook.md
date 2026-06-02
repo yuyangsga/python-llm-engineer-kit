@@ -2,6 +2,34 @@
 
 这份 playbook 用来把文档规划落到代码。原则是先跑通一条窄链路，再横向扩展。
 
+## 推荐仓库落地结构
+
+真正进入编码阶段时，可以在根目录逐步增加：
+
+```text
+backend/
+├── app/
+│   ├── api/              # FastAPI routers
+│   ├── core/             # settings, logging, errors
+│   ├── providers/        # anthropic/openai/openai-compatible/ollama adapters
+│   ├── rag/              # parsing, chunking, retrieval, query pipeline
+│   ├── agent/            # LangGraph state, tools, run events
+│   ├── evals/            # RAG eval runner and provider comparison
+│   └── models/           # database models
+├── tests/
+└── pyproject.toml
+
+frontend/
+├── app/                  # Next.js App Router pages
+├── components/
+├── lib/
+└── package.json
+
+docker-compose.yml
+```
+
+这个结构只是建议，不要求一次建完。第 1 月只需要 `backend/app/providers` 和最小 `POST /chat`；第 2-3 月再补 `rag`、数据库和 eval；第 4 月补 `agent`；第 5 月补前端控制台。
+
 ## 阶段 0：初始化工程
 
 目标：让仓库从文档态进入可运行态。
@@ -127,3 +155,12 @@
 - failure review。
 - interview answer。
 
+## 每次迭代的交付清单
+
+每完成一个阶段，至少更新这些材料：
+
+- README：运行步骤、接口示例、环境变量、常见错误。
+- Demo Script：演示目标、准备数据、操作步骤、兜底方案。
+- Eval：固定数据集或 smoke tests，不依赖临场发挥。
+- Failure Review：记录一个真实失败，而不是只写成功路径。
+- Interview Answer：把本阶段最难的技术点写成 1 分钟回答。
