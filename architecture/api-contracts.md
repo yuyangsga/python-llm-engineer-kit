@@ -26,6 +26,39 @@
 - 支持 SSE 流式输出。
 - 返回 usage、latency、trace_id。
 
+非流式返回建议：
+
+```json
+{
+  "trace_id": "trace_001",
+  "provider": "anthropic",
+  "model": "default",
+  "text": "解释内容",
+  "usage": {
+    "input_tokens": 100,
+    "output_tokens": 50,
+    "estimated_cost": 0.0
+  },
+  "latency_ms": 1200
+}
+```
+
+流式 SSE 建议：
+
+```text
+event: message_start
+data: {"trace_id":"trace_001","provider":"anthropic","model":"default"}
+
+event: text_delta
+data: {"text":"RAG"}
+
+event: usage
+data: {"input_tokens":100,"output_tokens":50,"estimated_cost":0.0}
+
+event: message_done
+data: {"latency_ms":1200}
+```
+
 ## RAG Documents
 
 `POST /documents`
@@ -156,4 +189,40 @@ Eval 可以是 CLI 或 API。最小输出：
   ]
 }
 ```
+
+## 标准错误响应
+
+所有接口遇到 provider 或业务错误时，建议返回统一结构：
+
+```json
+{
+  "trace_id": "trace_001",
+  "error": {
+    "type": "rate_limit",
+    "message": "Provider rate limit exceeded.",
+    "retryable": true,
+    "provider": "anthropic",
+    "raw_error_id": "optional"
+  }
+}
+```
+
+错误类型：
+
+| type | 是否重试 | 处理方式 |
+| --- | --- | --- |
+| `auth_error` | 否 | 检查 API key 或 key alias |
+| `rate_limit` | 是 | 退避重试或切换 provider |
+| `timeout` | 是 | 缩短上下文或重试 |
+| `invalid_request` | 否 | 检查 schema/messages/tools |
+| `provider_error` | 视情况 | 记录 raw error 摘要 |
+| `internal_error` | 否 | 检查应用日志 |
+
+## Trace 约定
+
+- 每个请求都生成 `trace_id`。
+- 前端展示错误时带上 `trace_id`，方便定位。
+- RAG 的检索、rerank、生成都使用同一个 `trace_id`。
+- Agent 的 run events 使用 `run_id`，同时关联触发 provider 调用的 `trace_id`。
+- Eval 每条样本也要记录 trace，方便复查失败样例。
 

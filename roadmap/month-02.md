@@ -18,6 +18,23 @@
 - Week 3：实现 query pipeline 和引用来源。
 - Week 4：补 30 条问答集、基础评测和演示文档。
 
+## 本月产物包
+
+- document/chunk/embedding 数据模型。
+- 至少两种文档格式的解析和 chunk。
+- `POST /documents`、`GET /documents/{id}/status`、`POST /query`。
+- 一份 30 条起步 RAG 评测集。
+- RAG answer prompt 的第一个可用版本。
+- 一次演示：能回答文档内问题，也能拒答文档外问题。
+
+## 容易踩坑
+
+- 只看生成答案，不检查 top_k 是否命中正确 chunk。
+- chunk 丢失标题和来源，导致引用不可解释。
+- 用太少问题判断效果，无法发现系统性失败。
+- 无答案问题没有进入评测集，demo 时容易幻觉。
+- 只返回文件名，不返回具体 chunk，引用不够可信。
+
 ## 验收标准
 
 - `POST /documents` 能上传文档并异步入库。

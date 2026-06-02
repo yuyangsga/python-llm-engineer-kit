@@ -19,6 +19,28 @@
 5. 每周用 [roadmap/weekly-review-template.md](roadmap/weekly-review-template.md) 做轻量复盘。
 6. 每完成一个项目，补齐 [portfolio/README.md](portfolio/README.md) 里的简历表达材料。
 
+## 你最终会拥有
+
+这个仓库不是资料合集，而是一套从零到可投递作品集的执行系统。6 个月结束时，理想状态下你应该沉淀出：
+
+- 一个可运行的多模型 LLM 应用骨架：统一 provider adapter、流式输出、结构化输出、错误处理、usage 和成本记录。
+- 一个企业知识库 RAG 项目：文档入库、pgvector 检索、rerank、引用来源、拒答、评测报告和演示脚本。
+- 一个文档/数据处理 Agent 项目：LangGraph 状态机、工具调用、人机确认、失败重试、事件流和运行轨迹。
+- 一个 AI SaaS 控制台：知识库、RAG Chat、Agent 工作台、Eval 面板、Provider 配置和成本统计。
+- 一套求职材料：项目 one-pager、3 分钟口述稿、10 个追问答案、失败案例复盘、简历 bullet 和 JD 匹配表。
+
+## 推荐执行方式
+
+每周只做一个闭环，不把任务拆成无限资料阅读：
+
+1. 明确本周要交付的一个可见产物，例如 `POST /chat`、RAG query、Agent event stream 或 Eval 报告。
+2. 只阅读能支撑这个产物的官方文档和课程片段。
+3. 写代码或实验，哪怕第一版很粗糙，也要能运行或能复现。
+4. 记录指标、失败样例和排查过程。
+5. 把本周成果转化成一条面试回答或项目表达。
+
+如果时间不足，优先级永远是：能运行 > 能评测 > 能演示 > 能讲清楚 > 再补漂亮细节。
+
 ## 6 个月路线
 
 | 月份 | 主线 | 核心产出 |
@@ -39,11 +61,26 @@
 - [项目 Backlog](projects/backlog.md)
 - [项目验收标准](projects/acceptance-criteria.md)
 
+## 作品集成熟度标准
+
+不要只停留在 demo。每个主项目至少经历 4 个成熟度阶段：
+
+| 阶段 | 标准 | 证明材料 |
+| --- | --- | --- |
+| Prototype | 核心接口能跑通，允许手动操作 | README、curl 示例、截图 |
+| Usable | 有基本错误处理、状态反馈和 smoke test | 测试命令、失败案例、演示脚本 |
+| Evaluated | 有固定数据集或测试用例，能输出指标 | eval CSV、报告、provider 对比 |
+| Defensible | 能讲清业务价值、架构权衡和踩坑 | one-pager、3 分钟稿、追问答案 |
+
+面试时真正有说服力的不是“用了某个框架”，而是你能解释为什么这样设计、怎么知道效果变好了、失败时怎么定位和修复。
+
 ## 核心接口与模型接入
 
 - [Provider Adapter 设计](architecture/provider-adapter.md)
 - [统一 API 约定](architecture/api-contracts.md)
 - [系统总览](architecture/system-overview.md)
+- [核心数据模型](architecture/data-models.md)
+- [观测与成本记录](architecture/observability.md)
 - [RAG 数据流](architecture/rag-flow.md)
 - [Agent 数据流](architecture/agent-flow.md)
 - [学习进度 Checklist](roadmap/checklists.md)

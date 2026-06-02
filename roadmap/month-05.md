@@ -18,6 +18,23 @@
 - Week 3：整合 Agent 工作台和运行轨迹。
 - Week 4：补模型配置、评测面板、演示数据和部署文档。
 
+## 本月产物包
+
+- Next.js 控制台信息架构和页面骨架。
+- 知识库管理、RAG Chat、Agent 工作台、Eval、Provider 配置页面。
+- 演示数据 seed 或稳定 demo dataset。
+- 空状态、加载状态、错误状态。
+- 成本和延迟展示组件。
+- 一份完整 demo script，能 5-8 分钟走完主链路。
+
+## 容易踩坑
+
+- 做成营销首页，而不是可操作控制台。
+- 页面很多，但没有一条完整演示路径。
+- 流式输出和 Agent events 各写各的，交互不一致。
+- Provider 配置暴露真实 key，没有 key alias 或脱敏展示。
+- Eval 面板只有静态图，没有失败样例和指标来源。
+
 ## 验收标准
 
 - 一个控制台能展示 RAG、Agent、Eval、Provider 配置。

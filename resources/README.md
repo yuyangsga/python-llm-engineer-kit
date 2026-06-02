@@ -9,6 +9,7 @@
 - [课程](courses.md)
 - [论文](papers.md)
 - [中文笔记索引](chinese-notes-index.md)
+- [面试鸭知识点补充](../interview/mianshiya-supplement.md)
 
 ## 使用规则
 

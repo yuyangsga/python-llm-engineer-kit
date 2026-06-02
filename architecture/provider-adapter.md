@@ -16,7 +16,7 @@
 ```json
 {
   "provider": "anthropic",
-  "model": "claude-sonnet-or-your-default",
+  "model": "configured-default-model",
   "messages": [
     {"role": "system", "content": "You are a helpful assistant."},
     {"role": "user", "content": "总结这份文档"}
@@ -35,7 +35,7 @@
 ```json
 {
   "provider": "anthropic",
-  "model": "claude-sonnet-or-your-default",
+  "model": "configured-default-model",
   "text": "回答正文",
   "tool_calls": [],
   "usage": {
@@ -69,6 +69,50 @@
 - OpenAI/Codex：Responses API、structured outputs、function calling、code generation、streaming。
 - OpenAI-compatible：base URL、模型名、鉴权头、错误兼容、token 统计差异。
 - 本地模型：Ollama/vLLM 的部署、吞吐、延迟和能力边界。
+
+## 推荐接口形态
+
+业务层不要直接调用厂商 SDK。推荐暴露一个很薄的抽象：
+
+```python
+class LLMProvider:
+    async def complete(self, request: LLMRequest) -> LLMResponse:
+        ...
+
+    async def stream(self, request: LLMRequest) -> AsyncIterator[LLMStreamEvent]:
+        ...
+```
+
+统一事件可以包括：
+
+| 事件 | 含义 |
+| --- | --- |
+| `message_start` | provider 已开始响应 |
+| `text_delta` | 增量文本 |
+| `tool_call_delta` | 工具调用增量 |
+| `tool_call_done` | 工具调用参数完整 |
+| `usage` | token 和成本信息 |
+| `message_done` | 响应完成 |
+| `error` | 标准化错误 |
+
+## 错误处理策略
+
+- `auth_error`：不重试，提示检查 key 或 provider alias。
+- `rate_limit`：指数退避，可切换低成本 fallback。
+- `timeout`：允许短重试，记录 provider/model 和请求大小。
+- `invalid_request`：不重试，优先检查 messages、tools、schema。
+- `provider_error`：记录 raw error 摘要，不把敏感 header 写入日志。
+
+业务层只根据标准错误类型做决策，不解析厂商原始错误。
+
+## 成本估算策略
+
+成本字段允许先粗略估算，但必须统一来源：
+
+1. adapter 从 provider 响应中提取 input/output tokens。
+2. 根据配置表里的模型单价估算 cost。
+3. 如果 provider 不返回 usage，记录 `usage_source=missing`，不要伪造精确值。
+4. 成本用于趋势和对比，不在早期项目里追求财务级准确。
 
 ## 相关图
 

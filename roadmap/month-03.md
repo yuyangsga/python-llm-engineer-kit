@@ -19,6 +19,23 @@
 - Week 3：加入 RAG 评测脚本和 provider 对比。
 - Week 4：Docker Compose 一键启动，补部署文档和项目复盘。
 
+## 本月产物包
+
+- Celery/Redis 异步入库 pipeline。
+- rerank 和 metadata filter。
+- workspace 或最小权限隔离。
+- RAG eval runner 和 provider 对比表。
+- Docker Compose 本地一键启动。
+- 一份失败案例复盘，最好来自真实解析、检索或引用问题。
+
+## 容易踩坑
+
+- 加异步任务后没有状态查询，用户不知道失败在哪里。
+- rerank 只凭感觉加入，没有对比前后指标。
+- 权限过滤放在生成阶段，导致检索阶段泄露不该看的 chunk。
+- Docker Compose 能启动数据库，但应用环境变量不完整。
+- 评测报告只写平均分，没有失败样例和根因。
+
 ## 验收标准
 
 - RAG 评测集达到 30-50 条。
