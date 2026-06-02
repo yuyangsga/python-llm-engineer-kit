@@ -116,6 +116,15 @@ query_trace
 5. 提问一个文档外问题，展示拒答。
 6. 切换 Claude 和 Codex/OpenAI，对比答案、延迟和成本。
 
+## 当前实现入口
+
+- API-only backend：[backend/README.md](../../backend/README.md)
+- API demo script：[demo-api.md](demo-api.md)
+- 失败复盘：[failure-review-retrieval-threshold.md](failure-review-retrieval-threshold.md)
+- 面试回答：[interview-answer-rag-eval.md](interview-answer-rag-eval.md)
+
+第一版不做 Next.js 前端，使用 FastAPI docs、curl 或 API client 演示文档入库、RAG 查询、拒答和 eval。
+
 ## 里程碑
 
 | 阶段 | 目标 | 完成证据 |

@@ -6,46 +6,53 @@
 
 ## Overview
 
-<!--
-Document your project's quality standards here.
+Backend changes should keep the API-only RAG MVP runnable without external provider credentials.
 
-Questions to answer:
-- What patterns are forbidden?
-- What linting rules do you enforce?
-- What are your testing requirements?
-- What code review standards apply?
--->
-
-(To be filled by the team)
+Tests should cover ingestion, status, query with citations, refusal, deferred rerank, and eval.
 
 ---
 
 ## Forbidden Patterns
 
-<!-- Patterns that should never be used and why -->
-
-(To be filled by the team)
+- Do not require external LLM keys for unit tests.
+- Do not put provider-specific payload parsing in business logic.
+- Do not silently answer unanswerable questions when retrieval is below threshold.
+- Do not hide MVP limitations such as in-memory storage.
 
 ---
 
 ## Required Patterns
 
-<!-- Patterns that must always be used -->
-
-(To be filled by the team)
+- Use deterministic demo providers for local tests.
+- Keep real provider integrations behind provider interfaces.
+- Return `trace_id`, `usage`, `latency_ms`, `answer_status`, provider, and model from `/query`.
+- Keep `rerank=false` as the MVP default.
 
 ---
 
 ## Testing Requirements
 
-<!-- What level of testing is expected -->
+Run:
 
-(To be filled by the team)
+```bash
+python -m pytest
+```
+
+Required assertions for the RAG MVP:
+
+- `/health` returns 200.
+- `POST /documents` indexes Markdown/TXT content.
+- `GET /documents/{id}/status` returns chunk count.
+- `POST /query` returns citations for answerable questions.
+- `POST /query` refuses unanswerable questions.
+- `rerank=true` returns `invalid_request`.
+- `POST /eval/rag` runs the 30-case starter dataset.
 
 ---
 
 ## Code Review Checklist
 
-<!-- What reviewers should check -->
-
-(To be filled by the team)
+- Are API contracts still aligned with `architecture/api-contracts.md`?
+- Do tests run without API keys?
+- Are provider defaults and fallback behavior documented?
+- Are failure cases categorized instead of hidden?

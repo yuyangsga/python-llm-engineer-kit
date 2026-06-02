@@ -6,49 +6,42 @@
 
 ## Overview
 
-<!--
-Document your project's backend directory structure here.
-
-Questions to answer:
-- How are modules/packages organized?
-- Where does business logic live?
-- Where are API endpoints defined?
-- How are utilities and helpers organized?
--->
-
-(To be filled by the team)
+The backend currently lives under `backend/app` and is an API-only FastAPI service for the enterprise RAG MVP.
 
 ---
 
 ## Directory Layout
 
-```
-<!-- Replace with your actual structure -->
-src/
-├── ...
-└── ...
+```text
+backend/app/
+├── api/        # FastAPI routers and request dependencies
+├── core/       # config, errors, tracing
+├── rag/        # parser, chunker, embeddings, retrieval, providers, service
+└── main.py     # app factory and router registration
 ```
 
 ---
 
 ## Module Organization
 
-<!-- How should new features/modules be organized? -->
-
-(To be filled by the team)
+- API routers should stay thin and delegate business logic to service classes.
+- RAG business logic belongs in `backend/app/rag/`.
+- Provider boundary code belongs in `backend/app/rag/embeddings.py` or `backend/app/rag/providers.py`.
+- Shared request/response schemas belong in `backend/app/rag/schemas.py`.
+- Do not put parsing, retrieval, provider calls, or eval logic directly in route functions.
 
 ---
 
 ## Naming Conventions
 
-<!-- File and folder naming rules -->
-
-(To be filled by the team)
+- Use snake_case file names.
+- Router files should match endpoint groups, such as `documents.py`, `query.py`, and `evals.py`.
+- Keep module names domain-specific rather than generic names such as `utils.py` unless the helper is truly cross-domain.
 
 ---
 
 ## Examples
 
-<!-- Link to well-organized modules as examples -->
-
-(To be filled by the team)
+- `backend/app/api/documents.py` delegates ingestion to `RagService`.
+- `backend/app/rag/service.py` orchestrates ingestion, query, and eval.
+- `backend/app/rag/retriever.py` owns retrieval scoring.

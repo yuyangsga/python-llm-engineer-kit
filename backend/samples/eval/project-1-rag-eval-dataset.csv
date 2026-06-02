@@ -1,0 +1,31 @@
+id,question,expected_answer,expected_document,expected_chunk_hint,answerable,difficulty,notes
+q001,Provider adapter 的核心目的是什么,让业务代码不直接依赖厂商 SDK,provider-adapter,Purpose,true,easy,直接事实题
+q002,统一请求模型包含哪些字段,provider model messages stream tools metadata,provider-adapter,Unified Request,true,easy,字段题
+q003,统一响应需要记录哪些 usage 信息,input tokens output tokens estimated cost,provider-adapter,Unified Response,true,easy,usage 题
+q004,标准错误模型包含哪些类型,auth_error rate_limit timeout invalid_request provider_error internal_error,provider-adapter,Standard Errors,true,medium,错误模型
+q005,为什么业务代码不应该解析厂商 streaming 事件,应该统一成内部事件格式,provider-adapter,Streaming,true,medium,streaming 题
+q006,RAG 答案生成默认应该优先哪些 provider,Claude 或 OpenAI 质量模型,provider-adapter,Default Routing,true,easy,provider 路由
+q007,embedding 为什么可以使用 OpenAI-compatible provider,展示国内生态兼容和成本控制,provider-adapter,Default Routing,true,medium,embedding provider
+q008,每次 provider 调用应该记录哪些观测字段,trace_id provider model latency usage cost error type,provider-adapter,Observability,true,easy,观测字段
+q009,企业 RAG 系统的业务目标是什么,基于可信内部文档回答问题,rag-system,Business Goal,true,easy,业务目标
+q010,MVP 支持哪些文档格式,Markdown 和 TXT,rag-system,Document Ingestion,true,easy,文档格式
+q011,文档入库流程有哪些步骤,解析 清洗 切分 embedding 存储,rag-system,Document Ingestion,true,easy,入库流程
+q012,chunk 应该保留哪些元数据,title path source document chunk index content token count,rag-system,Chunk Strategy,true,medium,chunk 元数据
+q013,chunk size 为什么要平衡上下文和引用精度,太大引用不精确太小上下文不足,rag-system,Chunk Strategy,true,medium,chunk 权衡
+q014,查询时向量检索如何工作,问题 embedding 与 chunk embedding 比较并返回 top_k,rag-system,Vector Retrieval,true,easy,检索流程
+q015,MVP 是否包含 rerank,不包含 只保留 rerank=false 参数,rag-system,Rerank Scope,true,easy,rerank 范围
+q016,为什么 citation 不能只返回文件名,用户需要检查精确支持 chunk,rag-system,Citations,true,easy,引用定位
+q017,citation 必须包含哪些定位信息,document_id 和 chunk_id,rag-system,Citations,true,easy,引用字段
+q018,什么时候系统应该拒答,找不到可靠上下文时,rag-system,Refusal,true,easy,拒答策略
+q019,拒答的目的是什么,减少幻觉并说明知识库资料不足,rag-system,Refusal,true,easy,幻觉控制
+q020,RAG eval 数据集应该包含哪些问题类型,可答 无答案 改写 多 chunk 数字规则 干扰题,rag-system,Evaluation,true,medium,评测构造
+q021,RAG 质量指标有哪些,correctness citation hit rate refusal quality context precision recall latency cost error rate,rag-system,Metrics,true,medium,指标题
+q022,第一版 RAG 项目是否做 Next.js 前端,不做 前端推迟到 SaaS 控制台,rag-system,API Demo,true,easy,交付范围
+q023,API-only demo 可以用什么方式展示,FastAPI docs curl 或 API client,rag-system,API Demo,true,easy,演示方式
+q024,项目里是否说明了支付系统实现,资料不足 无相关内容,N/A,N/A,false,easy,无答案拒答
+q025,项目里是否说明了 Kubernetes 生产部署,资料不足 无相关内容,N/A,N/A,false,easy,无答案拒答
+q026,项目里是否说明了手机 App 推送通知,资料不足 无相关内容,N/A,N/A,false,easy,无答案拒答
+q027,项目里是否说明了用户积分商城规则,资料不足 无相关内容,N/A,N/A,false,easy,无答案拒答
+q028,项目里是否说明了医疗诊断流程,资料不足 无相关内容,N/A,N/A,false,easy,无答案拒答
+q029,项目里是否说明了股票交易策略,资料不足 无相关内容,N/A,N/A,false,easy,无答案拒答
+q030,项目里是否说明了人脸识别门禁方案,资料不足 无相关内容,N/A,N/A,false,easy,无答案拒答

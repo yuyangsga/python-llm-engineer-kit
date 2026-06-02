@@ -6,46 +6,54 @@
 
 ## Overview
 
-<!--
-Document your project's database conventions here.
+The first RAG MVP uses `InMemoryRagStore` for local API demos and tests. This is a deliberate MVP choice so the pipeline can run without Postgres credentials.
 
-Questions to answer:
-- What ORM/query library do you use?
-- How are migrations managed?
-- What are the naming conventions for tables/columns?
-- How do you handle transactions?
--->
-
-(To be filled by the team)
+The store boundary must preserve the future Postgres + pgvector shape: documents, chunks, query traces, and eval results.
 
 ---
 
 ## Query Patterns
 
-<!-- How should queries be written? Batch operations? -->
-
-(To be filled by the team)
+- Keep storage access behind store/service methods.
+- Do not let API routers read or write store internals directly.
+- Retrieval code should consume `ChunkRecord` objects and remain independent from the concrete store backend.
+- When pgvector is added, replace the store implementation rather than changing API schemas.
 
 ---
 
 ## Migrations
 
-<!-- How to create and run migrations -->
+No migrations exist yet. When Postgres + pgvector is introduced, create migrations for:
 
-(To be filled by the team)
+- `documents`
+- `chunks`
+- `query_traces`
+- `eval_results`
+- pgvector extension and vector indexes
 
 ---
 
 ## Naming Conventions
 
-<!-- Table names, column names, index names -->
+Use snake_case names aligned with `architecture/data-models.md`:
 
-(To be filled by the team)
+- `document_id`
+- `chunk_id`
+- `title_path`
+- `embedding_model`
+- `estimated_cost`
+- `answer_status`
 
 ---
 
 ## Common Mistakes
 
-<!-- Database-related mistakes your team has made -->
+### Common Mistake: Treating In-Memory Store As Production Storage
 
-(To be filled by the team)
+**Symptom**: Tests pass but data disappears on restart.
+
+**Cause**: `InMemoryRagStore` is for local demo and test only.
+
+**Fix**: Add a pgvector-backed store before claiming production persistence.
+
+**Prevention**: Keep README and demo docs explicit about the MVP storage limit.
