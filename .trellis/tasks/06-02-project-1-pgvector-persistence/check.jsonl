@@ -1,1 +1,5 @@
-{"_example": "Fill with {\"file\": \"<path>\", \"reason\": \"<why>\"}. Put spec/research files only — no code paths. Run `python .trellis/scripts/get_context.py --mode packages` to list available specs. Delete this line once real entries are added."}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend guideline entry point for quality verification."}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "Verify the store boundary and pgvector persistence contract."}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "Verify database errors do not break standard API error behavior."}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "Verify deterministic tests and no external provider requirement."}
+{"file": ".trellis/spec/backend/rag-api-mvp.md", "reason": "Verify API request/response compatibility after persistence changes."}
