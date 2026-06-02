@@ -22,6 +22,32 @@ Open FastAPI docs:
 http://127.0.0.1:8000/docs
 ```
 
+## Storage Modes
+
+The default storage mode is in-memory:
+
+```env
+RAG_STORE_BACKEND=memory
+```
+
+This keeps tests and quick local demos runnable without Docker. Data is lost when the process restarts.
+
+For persistent local demos, start Postgres with pgvector:
+
+```bash
+docker compose up -d postgres
+```
+
+Then run the API with:
+
+```env
+RAG_STORE_BACKEND=postgres
+DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/llm_kit
+RAG_EMBEDDING_DIMENSIONS=96
+```
+
+`PostgresRagStore` initializes the MVP schema on startup and runs `CREATE EXTENSION IF NOT EXISTS vector`.
+
 ## Demo Flow
 
 Seed sample documents:
@@ -65,6 +91,7 @@ The backend keeps provider boundaries explicit:
 
 ## MVP Limits
 
-- Vector storage is in-memory for local API MVP tests and demos.
-- The code keeps a retrieval/store boundary so Postgres + pgvector can replace the in-memory store later.
+- In-memory storage is still the default so tests and quick demos run without Docker.
+- Postgres + pgvector storage is available with `RAG_STORE_BACKEND=postgres`.
+- SQL-side vector ranking, Alembic migrations, and index tuning are deferred to later productionization.
 - Rerank is intentionally deferred. `rerank=true` returns `invalid_request`.

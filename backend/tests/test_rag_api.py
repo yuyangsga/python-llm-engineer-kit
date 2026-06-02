@@ -1,10 +1,15 @@
 from fastapi.testclient import TestClient
 
+from app.core.config import Settings
 from app.main import create_app
 
 
+def make_client() -> TestClient:
+    return TestClient(create_app(settings=Settings(rag_store_backend="memory")))
+
+
 def test_health_check() -> None:
-    client = TestClient(create_app())
+    client = make_client()
 
     response = client.get("/health")
 
@@ -13,7 +18,7 @@ def test_health_check() -> None:
 
 
 def test_document_ingestion_and_status() -> None:
-    client = TestClient(create_app())
+    client = make_client()
 
     response = client.post(
         "/documents",
@@ -35,7 +40,7 @@ def test_document_ingestion_and_status() -> None:
 
 
 def test_query_returns_citations_for_answerable_question() -> None:
-    client = TestClient(create_app())
+    client = make_client()
     seed_response = client.post("/documents/seed-samples")
     assert seed_response.status_code == 200
 
@@ -53,7 +58,7 @@ def test_query_returns_citations_for_answerable_question() -> None:
 
 
 def test_query_refuses_unanswerable_question() -> None:
-    client = TestClient(create_app())
+    client = make_client()
     client.post("/documents/seed-samples")
 
     response = client.post(
@@ -68,7 +73,7 @@ def test_query_refuses_unanswerable_question() -> None:
 
 
 def test_rerank_is_reserved_for_later() -> None:
-    client = TestClient(create_app())
+    client = make_client()
 
     response = client.post(
         "/query",
@@ -80,7 +85,7 @@ def test_rerank_is_reserved_for_later() -> None:
 
 
 def test_eval_runs_against_sample_dataset() -> None:
-    client = TestClient(create_app())
+    client = make_client()
 
     response = client.post("/eval/rag", json={"seed_samples": True})
 

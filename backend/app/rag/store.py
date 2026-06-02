@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from typing import Protocol
 from uuid import uuid4
 
 
@@ -49,6 +50,42 @@ class QueryTraceRecord:
     estimated_cost: float
     answer_status: str
     created_at: str = field(default_factory=utc_now)
+
+
+class RagStore(Protocol):
+    def create_document(self, title: str, source_type: str, source_uri: str | None) -> DocumentRecord:
+        ...
+
+    def update_document(
+        self,
+        document_id: str,
+        *,
+        status: str,
+        chunks: int = 0,
+        error_message: str | None = None,
+    ) -> None:
+        ...
+
+    def add_chunks(self, chunks: list[ChunkRecord]) -> None:
+        ...
+
+    def list_documents(self) -> list[DocumentRecord]:
+        ...
+
+    def get_document(self, document_id: str) -> DocumentRecord | None:
+        ...
+
+    def list_indexed_chunks(self) -> list[ChunkRecord]:
+        ...
+
+    def add_trace(self, trace: QueryTraceRecord) -> None:
+        ...
+
+    def is_sample_seeded(self) -> bool:
+        ...
+
+    def mark_sample_seeded(self) -> None:
+        ...
 
 
 class InMemoryRagStore:

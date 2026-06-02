@@ -26,11 +26,11 @@ from app.rag.schemas import (
     QueryResponse,
     Usage,
 )
-from app.rag.store import ChunkRecord, InMemoryRagStore, QueryTraceRecord
+from app.rag.store import ChunkRecord, QueryTraceRecord, RagStore
 
 
 class RagService:
-    def __init__(self, settings: Settings, store: InMemoryRagStore) -> None:
+    def __init__(self, settings: Settings, store: RagStore) -> None:
         self.settings = settings
         self.store = store
 
@@ -269,7 +269,7 @@ class RagService:
         )
 
 
-def _expected_document_hit(expected_document: str, citations: list[Citation], store: InMemoryRagStore) -> bool:
+def _expected_document_hit(expected_document: str, citations: list[Citation], store: RagStore) -> bool:
     if expected_document == "N/A":
         return not citations
     expected = expected_document.lower()

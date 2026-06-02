@@ -15,6 +15,22 @@ python -m uvicorn app.main:app --app-dir backend --reload
 http://127.0.0.1:8000/docs
 ```
 
+默认使用 `RAG_STORE_BACKEND=memory`，方便不启动数据库直接演示。需要持久化时：
+
+```bash
+docker compose up -d postgres
+```
+
+然后设置：
+
+```env
+RAG_STORE_BACKEND=postgres
+DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/llm_kit
+RAG_EMBEDDING_DIMENSIONS=96
+```
+
+Postgres 模式会在启动时创建 RAG MVP schema，并启用 pgvector extension。
+
 ## 演示步骤
 
 1. 调用 `POST /documents/seed-samples` 导入样例文档。

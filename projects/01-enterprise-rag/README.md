@@ -123,7 +123,7 @@ query_trace
 - 失败复盘：[failure-review-retrieval-threshold.md](failure-review-retrieval-threshold.md)
 - 面试回答：[interview-answer-rag-eval.md](interview-answer-rag-eval.md)
 
-第一版不做 Next.js 前端，使用 FastAPI docs、curl 或 API client 演示文档入库、RAG 查询、拒答和 eval。
+第一版不做 Next.js 前端，使用 FastAPI docs、curl 或 API client 演示文档入库、RAG 查询、拒答和 eval。当前后端默认使用 memory store 方便测试，也支持通过 `RAG_STORE_BACKEND=postgres` 切换到 Postgres + pgvector 持久化。
 
 ## 里程碑
 
